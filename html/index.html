@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>projeto</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 font-sans min-h-screen text-gray-800">
+
+    <header class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-10">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-pen-to-square text-indigo-600 text-2xl"></i>
+                <h1 class="text-xl font-bold text-gray-900 tracking-tight">Anotações</h1>
+            </div>
+            <div class="text-sm text-gray-500" id="note-count">0 anotações</div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-8">
+        
+        <section class="max-w-xl mx-auto mb-12 bg-white rounded-xl shadow-md border border-gray-100 p-6 transition-all focus-within:shadow-lg">
+            <form id="note-form" class="space-y-4">
+                <input type="hidden" id="edit-id" value="">
+                
+                <div class="flex justify-between items-center">
+                    <span id="form-status" class="text-xs font-semibold text-indigo-600 uppercase tracking-wider hidden">Modo Edição</span>
+                </div>
+
+                <input 
+                    type="text" 
+                    id="note-title" 
+                    placeholder="Título da anotação..." 
+                    class="w-full text-lg font-semibold border-none outline-none focus:ring-0 placeholder-gray-400"
+                    required
+                >
+                <textarea 
+                    id="note-content" 
+                    rows="3" 
+                    placeholder="Comece a digitar sua nota..." 
+                    class="w-full text-gray-600 border-none outline-none focus:ring-0 resize-none placeholder-gray-400 text-sm"
+                    required
+                ></textarea>
+                
+                <div class="flex justify-between items-center pt-2 border-t border-gray-100">
+                    <div class="flex space-x-2" id="color-picker">
+                        <button type="button" data-color="bg-white" class="w-6 h-6 rounded-full bg-white border-2 border-indigo-600 cursor-pointer focus:outline-none transition"></button>
+                        <button type="button" data-color="bg-yellow-100" class="w-6 h-6 rounded-full bg-yellow-100 border border-gray-200 cursor-pointer focus:outline-none transition"></button>
+                        <button type="button" data-color="bg-blue-100" class="w-6 h-6 rounded-full bg-blue-100 border border-gray-200 cursor-pointer focus:outline-none transition"></button>
+                        <button type="button" data-color="bg-green-100" class="w-6 h-6 rounded-full bg-green-100 border border-gray-200 cursor-pointer focus:outline-none transition"></button>
+                        <button type="button" data-color="bg-purple-100" class="w-6 h-6 rounded-full bg-purple-100 border border-gray-200 cursor-pointer focus:outline-none transition"></button>
+                    </div>
+                    
+                    <div class="flex space-x-2">
+                        <button type="button" id="cancel-btn" class="hidden bg-gray-100 hover:bg-gray-200 text-gray-600 font-medium px-4 py-2 rounded-lg text-sm transition">Cancelar</button>
+                        <button type="submit" id="submit-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-4 py-2 rounded-lg text-sm shadow-sm transition flex items-center space-x-1">
+                            <i class="fa-solid fa-plus text-xs" id="btn-icon"></i>
+                            <span id="btn-text">Adicionar</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <section>
+            <div id="notes-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"></div>
+            
+            <div id="empty-state" class="text-center py-16 hidden">
+                <i class="fa-regular fa-note-sticky text-5xl text-gray-300 mb-3"></i>
+                <p class="text-gray-500 font-medium">Nenhuma nota por aqui ainda.</p>
+                <p class="text-gray-400 text-sm">Crie sua primeira anotação no formulário acima!</p>
+            </div>
+        </section>
+    </main>
+    <script src="../javascript/script.js"></script>
+    </body>
+</html>
